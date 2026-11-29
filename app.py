@@ -47,24 +47,31 @@ from ultralytics import YOLO
 # 1. PATHS AND CONSTANTS
 # ============================================================
 
-PROJECT_ROOT = Path(
-    r"C:\Users\dell\1-mtech\AMAN PATHAK\Project_Output"
-)
+
+
+
+# ============================================================
+# 1. PATHS AND CONSTANTS - LOCAL + STREAMLIT CLOUD
+# ============================================================
+
+BASE_DIR = Path(__file__).resolve().parent
+
+# Model checkpoint
+PROJECT_ROOT = BASE_DIR
 
 CHECKPOINT_PATH = (
-    PROJECT_ROOT / "Saved_Models" / "rgb_pose_final_best.pth"
+    BASE_DIR / "Saved_Models" / "rgb_pose_final_best.pth"
 )
 
-SEQUENCE_DIR = PROJECT_ROOT / "RGB_POSE_SEQUENCES"
+# Notebook feature sequences
+SEQUENCE_DIR = BASE_DIR / "RGB_POSE_SEQUENCES"
 
-YOLO_MODEL_PATH = (
-    PROJECT_ROOT / "yolo11n.pt"
-    if (PROJECT_ROOT / "yolo11n.pt").exists()
-    else Path("yolo11n.pt")
-)
+# YOLO model
+YOLO_MODEL_PATH = BASE_DIR / "yolo11n.pt"
 
-CORRECT_OUTPUT_DIR = PROJECT_ROOT / "Correct_Predicted_Videos"
-DEBUG_DIR = PROJECT_ROOT / "Debug_App_Sequences"
+# Output folders
+CORRECT_OUTPUT_DIR = BASE_DIR / "Correct_Predicted_Videos"
+DEBUG_DIR = BASE_DIR / "Debug_App_Sequences"
 
 CLASS_NAMES = [
     "cover", "defense", "flick", "hook", "late_cut",
@@ -88,6 +95,7 @@ REPRESENTATIVE_FRAMES = 4
 PADDING_RATIO = 0.20
 
 DEVICE = torch.device("cpu")
+
 
 
 # ============================================================
